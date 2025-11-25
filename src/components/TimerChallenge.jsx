@@ -11,7 +11,7 @@ export default function TimerChallenge({ title, targetTime }) {
 	const timerIsActive = timeRemaining > 0 && timeRemaining < targetTime * 1000;
 
 	if (timeRemaining <= 0) {
-		clearInterval(timer.current);
+		clearInterval(timer.current); 
 		dialog.current.showModal();
 	}
 

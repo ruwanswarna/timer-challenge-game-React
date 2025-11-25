@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 export default function ResultModal({
 	ref,
 	remainingTime,
@@ -8,7 +9,7 @@ export default function ResultModal({
 	const formattedRemainingTime = (remainingTime / 1000).toFixed(2);
 	const score = Math.round((1 - remainingTime / (targetTime * 1000)) * 100);
 
-	return (
+	return createPortal(
 		<dialog ref={ref} className="result-modal" onClose={onReset}>
 			{userLost && <h2>You Lost</h2>}
 			{!userLost && <h2>Your score: {score}</h2>}
@@ -22,6 +23,7 @@ export default function ResultModal({
 			<form method="dialog" onSubmit={onReset}>
 				<button>Close</button>
 			</form>
-		</dialog>
+		</dialog>,
+		document.getElementById("modal")
 	);
 }
